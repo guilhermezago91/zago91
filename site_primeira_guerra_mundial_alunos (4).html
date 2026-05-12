@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Primeira Guerra Mundial | Guia visual para alunos</title>
+  <style>
+    :root{
+      --azul:#09224a;
+      --azul2:#173c72;
+      --vermelho:#a3212c;
+      --verde:#16633f;
+      --amarelo:#d9a937;
+      --fundo:#f3efe3;
+      --papel:#fffdf7;
+      --texto:#172033;
+      --linha:#ddd2ba;
+      --sombra:0 8px 20px rgba(0,0,0,.12);
+    }
+
+    *{box-sizing:border-box;}
+    html{scroll-behavior:smooth;}
+
+    body{
+      margin:0;
+      font-family:Arial, Helvetica, sans-serif;
+      background:var(--fundo);
+      color:var(--texto);
+      font-size:19px;
+      line-height:1.55;
+    }
+
+    header{
+      background:linear-gradient(135deg,var(--azul),#061326);
+      color:white;
+      padding:30px 18px 26px;
+      text-align:center;
+      border-bottom:8px solid var(--amarelo);
+    }
+
+    header h1{
+      margin:0;
+      font-size:clamp(2.15rem,8vw,5rem);
+      line-height:1.03;
+      text-transform:uppercase;
+      letter-spacing:1px;
+    }
+
+    header p{
+      max-width:900px;
+      margin:16px auto 0;
+      font-size:1.2rem;
+      color:#eaf0ff;
+    }
+
+    .pergunta-central{
+      max-width:980px;
+      margin:18px auto 0;
+      background:rgba(255,255,255,.12);
+      border:1px solid rgba(255,255,255,.28);
+      border-radius:20px;
+      padding:16px;
+      font-size:1.18rem;
+      font-weight:900;
+    }
+
+    nav{
+      position:sticky;
+      top:0;
+      z-index:10;
+      background:#fff;
+      border-bottom:2px solid var(--linha);
+      box-shadow:0 3px 10px rgba(0,0,0,.08);
+    }
+
+    .nav-inner{
+      max-width:1100px;
+      margin:auto;
+      display:flex;
+      gap:9px;
+      overflow-x:auto;
+      padding:10px 12px;
+    }
+
+    nav a{
+      flex:0 0 auto;
+      text-decoration:none;
+      color:var(--azul);
+      background:#eef3fb;
+      padding:10px 13px;
+      border-radius:999px;
+      font-size:.98rem;
+      font-weight:900;
+      border:1px solid #d8e4f4;
+    }
+
+    main{
+      max-width:1100px;
+      margin:0 auto;
+      padding:22px 12px 70px;
+    }
+
+    section{
+      background:var(--papel);
+      margin:18px 0;
+      padding:22px;
+      border-radius:22px;
+      border:1px solid var(--linha);
+      box-shadow:var(--sombra);
+    }
+
+    h2{
+      margin:0 0 14px;
+      color:var(--azul);
+      font-size:1.85rem;
+      line-height:1.15;
+      border-left:8px solid var(--amarelo);
+      padding-left:12px;
+    }
+
+    h3{
+      color:var(--azul2);
+      margin:18px 0 8px;
+      font-size:1.25rem;
+    }
+
+    .resumo-rapido,
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+      gap:12px;
+      margin-top:16px;
+    }
+
+    .mini-card,
+    .card{
+      background:white;
+      border:1px solid #e1d7c2;
+      border-radius:18px;
+      padding:16px;
+      box-shadow:0 4px 12px rgba(0,0,0,.06);
+    }
+
+    .mini-card b,
+    .card b{
+      color:var(--vermelho);
+      font-size:1.08rem;
+    }
+
+    .imagem-topico{
+      margin:16px 0;
+      background:#fff;
+      border:1px solid #d8cfbc;
+      border-radius:20px;
+      padding:12px;
+      box-shadow:0 5px 15px rgba(0,0,0,.08);
+    }
+
+    .imagem-topico img{
+      width:100%;
+      height:auto;
+      display:block;
+      border-radius:14px;
+      border:1px solid #ddd;
+      background:#f1f1f1;
+    }
+
+    .imagem-topico figcaption{
+      margin-top:10px;
+      font-size:.98rem;
+      color:#3b4352;
+    }
+
+    .olhe{
+      margin-top:10px;
+      background:#eef7f1;
+      border-left:7px solid var(--verde);
+      border-radius:12px;
+      padding:12px;
+      font-weight:700;
+    }
+
+    .duas-colunas{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:16px;
+      align-items:start;
+    }
+
+    .mania{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+      gap:12px;
+      margin-top:14px;
+    }
+
+    .mania div{
+      background:#f8f4e9;
+      border:1px solid #d9c9aa;
+      border-radius:18px;
+      padding:14px;
+    }
+
+    .mania b{
+      display:block;
+      color:var(--vermelho);
+      font-size:2.2rem;
+      line-height:1;
+    }
+
+    .alerta{
+      background:#fff2f2;
+      border-left:8px solid var(--vermelho);
+      padding:14px;
+      border-radius:14px;
+      margin:14px 0;
+      font-weight:700;
+    }
+
+    .pergunta{
+      background:#eef7f1;
+      border-left:8px solid var(--verde);
+      padding:14px;
+      border-radius:14px;
+      margin:14px 0;
+      font-weight:900;
+    }
+
+    .timeline{
+      border-left:6px solid var(--azul);
+      margin:18px 0 0 8px;
+      padding-left:20px;
+    }
+
+    .evento{
+      position:relative;
+      background:white;
+      border:1px solid #e1d7c2;
+      border-radius:16px;
+      padding:14px;
+      margin:13px 0 13px 10px;
+    }
+
+    .evento::before{
+      content:"";
+      position:absolute;
+      left:-34px;
+      top:18px;
+      width:18px;
+      height:18px;
+      border-radius:50%;
+      background:var(--amarelo);
+      border:4px solid var(--azul);
+    }
+
+    .ano{
+      color:var(--vermelho);
+      font-weight:900;
+      font-size:1.08rem;
+    }
+
+    .lista-curta{
+      padding-left:22px;
+    }
+
+    .lista-curta li{
+      margin:8px 0;
+    }
+
+    .paises{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:14px;
+      margin-top:16px;
+    }
+
+    .bloco-pais{
+      border-radius:18px;
+      padding:16px;
+      border:1px solid #d8cfbc;
+      background:#fff;
+      box-shadow:0 4px 12px rgba(0,0,0,.06);
+    }
+
+    .bloco-pais.aliados{border-top:8px solid #245a9a;}
+    .bloco-pais.centrais{border-top:8px solid #a3212c;}
+    .bloco-pais.colonias{border-top:8px solid #d9a937;}
+
+    .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;}
+    .chip{
+      background:#eef3fb;
+      color:#09224a;
+      border:1px solid #d6e0ef;
+      border-radius:999px;
+      padding:7px 10px;
+      font-weight:800;
+      font-size:.94rem;
+    }
+
+    .armas-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:16px;
+      margin-top:16px;
+    }
+
+    .arma{
+      background:white;
+      border:1px solid #d8cfbc;
+      border-radius:20px;
+      overflow:hidden;
+      box-shadow:0 5px 15px rgba(0,0,0,.08);
+    }
+
+    .arma img{
+      width:100%;
+      display:block;
+      aspect-ratio:4/3;
+      object-fit:cover;
+      background:#eee;
+    }
+
+    .arma div{
+      padding:14px;
+    }
+
+    .arma h3{
+      margin-top:0;
+      color:var(--vermelho);
+    }
+
+    .questao{
+      background:white;
+      border:1px solid #d7cfbd;
+      border-radius:18px;
+      padding:16px;
+      margin:14px 0;
+    }
+
+    .questao h3{margin-top:0;}
+
+    ol.alternativas{
+      list-style:none;
+      padding-left:0;
+      counter-reset:letras;
+    }
+
+    ol.alternativas li{
+      counter-increment:letras;
+      margin:9px 0;
+      padding:10px 12px;
+      background:#f8f6ef;
+      border-radius:12px;
+      border:1px solid #e5dcc8;
+    }
+
+    ol.alternativas li::before{
+      content:counter(letras, upper-alpha) ") ";
+      font-weight:900;
+      color:var(--azul);
+    }
+
+    details{
+      margin-top:12px;
+      background:#edf7ee;
+      border:1px solid #c6e2ca;
+      padding:12px 14px;
+      border-radius:12px;
+    }
+
+    summary{
+      cursor:pointer;
+      font-weight:900;
+      color:var(--verde);
+    }
+
+    .fonte-box{
+      background:#f6f6f6;
+      border:1px solid #d8d8d8;
+      border-radius:16px;
+      padding:16px;
+      font-family:Georgia,serif;
+      font-size:1.08rem;
+    }
+
+    .rodape{
+      text-align:center;
+      background:var(--azul);
+      color:white;
+      padding:24px;
+      font-weight:900;
+    }
+
+    .botao-topo{
+      position:fixed;
+      right:14px;
+      bottom:14px;
+      background:var(--vermelho);
+      color:white;
+      text-decoration:none;
+      padding:12px 14px;
+      border-radius:999px;
+      font-weight:900;
+      box-shadow:var(--sombra);
+    }
+
+    @media(max-width:760px){
+      body{font-size:18px;}
+      header{padding:24px 14px;}
+      header p{font-size:1.08rem;}
+      main{padding:14px 10px 60px;}
+      section{padding:18px 14px;border-radius:18px;margin:14px 0;}
+      h2{font-size:1.55rem;}
+      .duas-colunas{grid-template-columns:1fr;}
+      .mania{grid-template-columns:1fr;}
+      .nav-inner{padding:9px;}
+      nav a{font-size:.92rem;padding:9px 11px;}
+      .arma img{aspect-ratio:16/10;}
+    }
+  </style>
+</head>
+<body>
+  <header id="topo">
+    <h1>Primeira Guerra Mundial</h1>
+    <p>Guia visual para entender causas, países envolvidos, novas armas, trincheiras, 1917, saída da Rússia, entrada dos EUA e fim da guerra.</p>
+    <div class="pergunta-central">Pergunta central: por que uma crise nos Bálcãs virou uma guerra entre as principais potências do mundo?</div>
+  </header>
+
+  <nav aria-label="Índice do site">
+    <div class="nav-inner">
+      <a href="#visao-geral">Comece aqui</a>
+      <a href="#causas">Causas</a>
+      <a href="#paises">Países</a>
+      <a href="#linha-tempo">Linha do tempo</a>
+      <a href="#mundial">Mundial</a>
+      <a href="#armas">Armas</a>
+      <a href="#trincheiras">Trincheiras</a>
+      <a href="#ano1917">1917</a>
+      <a href="#fim">Fim da guerra</a>
+      <a href="#propaganda">Propaganda</a>
+      <a href="#questoes">Questões</a>
+    </div>
+  </nav>
+
+  <main>
+    <section id="visao-geral">
+      <h2>1. Comece por aqui: o que foi?</h2>
+      <p>A Primeira Guerra Mundial foi um conflito ocorrido entre <strong>1914 e 1918</strong>. Ela começou na Europa, mas envolveu impérios, colônias, oceanos, soldados de vários continentes e a economia de muitos países.</p>
+
+      <div class="resumo-rapido">
+        <div class="mini-card"><b>Não foi só por causa de um assassinato.</b><br>O atentado de Sarajevo foi o estopim. As tensões já existiam antes.</div>
+        <div class="mini-card"><b>Não foi uma guerra rápida.</b><br>As trincheiras, metralhadoras, canhões e arame farpado travaram o avanço.</div>
+        <div class="mini-card"><b>Não foi só europeia.</b><br>Impérios coloniais levaram soldados, recursos e trabalhadores de várias partes do mundo.</div>
+      </div>
+
+      <div class="pergunta">Ideia-chave: o atentado acendeu o fósforo, mas a Europa já estava cheia de tensões acumuladas.</div>
+    </section>
+
+    <section id="causas">
+      <h2>2. As causas: M.A.N.I.A.</h2>
+      <p>Use a sigla <strong>M.A.N.I.A.</strong> para lembrar os principais fatores que aumentaram a tensão antes de 1914.</p>
+
+      <div class="mania">
+        <div><b>M</b><h3>Militarismo</h3><p>A corrida armamentista aumentou exércitos, navios, canhões e planos de guerra.</p></div>
+        <div><b>A</b><h3>Alianças</h3><p>O sistema de acordos militares dividiu a Europa em blocos rivais.</p></div>
+        <div><b>N</b><h3>Nacionalismo</h3><p>O orgulho nacional exagerado alimentava rivalidades entre povos e Estados.</p></div>
+        <div><b>I</b><h3>Imperialismo</h3><p>As potências disputavam colônias, mercados, recursos e prestígio.</p></div>
+        <div><b>A</b><h3>Atentado</h3><p>O assassinato de Francisco Ferdinando em Sarajevo desencadeou a crise final.</p></div>
+      </div>
+
+      <figure class="imagem-topico">
+        <img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Ordre_de_Mobilisation_g%C3%A9n%C3%A9rale_2_ao%C3%BBt_1914.jpg?width=1000" alt="Ordem francesa de mobilização geral em 1914" />
+        <figcaption><strong>Ordem francesa de mobilização geral, 1914.</strong> O Estado convoca homens, exército de terra, marinha e recursos. Isso mostra que a guerra exigia mobilização nacional.</figcaption>
+        <div class="olhe">Olhe a fonte: ela parece apenas informar ou chamar a população com urgência?</div>
+      </figure>
+    </section>
+
+    <section id="paises">
+      <h2>3. Quais países lutaram?</h2>
+      <p>A guerra opôs dois grandes blocos. Alguns países entraram depois de 1914, por isso é importante observar as datas.</p>
+
+      <figure class="imagem-topico">
+        <img loading="lazy" src="https://awayfromthewesternfront.org/wp-content/uploads/2017/04/Europe_1914-wikipedia.jpg" alt="Mapa da Europa em 1914 com países aliados, potências centrais e neutros" />
+        <figcaption><strong>Mapa da Europa em 1914.</strong> As áreas em branco mostram os <strong>Aliados</strong>; as áreas rosadas mostram as <strong>Potências Centrais</strong>; as áreas amarelas mostram os <strong>países neutros</strong>. O mapa ajuda a visualizar por que a guerra colocou as principais potências europeias frente a frente.</figcaption>
+        <div class="olhe">Olhe o mapa: Alemanha e Áustria-Hungria ficam no centro da Europa. Por que isso tornava a guerra perigosa para vários vizinhos ao mesmo tempo?</div>
+      </figure>
+
+      <div class="paises">
+        <div class="bloco-pais aliados">
+          <h3>Tríplice Entente / Aliados</h3>
+          <div class="chips">
+            <span class="chip">França</span>
+            <span class="chip">Reino Unido</span>
+            <span class="chip">Rússia até 1917</span>
+            <span class="chip">Sérvia</span>
+            <span class="chip">Bélgica</span>
+            <span class="chip">Japão</span>
+            <span class="chip">Itália a partir de 1915</span>
+            <span class="chip">Romênia a partir de 1916</span>
+            <span class="chip">Estados Unidos a partir de 1917</span>
+          </div>
+        </div>
+
+        <div class="bloco-pais centrais">
+          <h3>Tríplice Aliança / Potências Centrais</h3>
+          <div class="chips">
+            <span class="chip">Alemanha</span>
+            <span class="chip">Áustria-Hungria</span>
+            <span class="chip">Império Otomano</span>
+            <span class="chip">Bulgária a partir de 1915</span>
+          </div>
+        </div>
+
+        <div class="bloco-pais colonias">
+          <h3>Colônias também foram arrastadas</h3>
+          <p>Muitos povos colonizados foram enviados para lutar ou trabalhar para os impérios europeus.</p>
+          <p><strong>Reino Unido:</strong> Índia, Canadá, Austrália, Nova Zelândia, África do Sul e colônias na África e no Caribe.</p>
+          <p><strong>França:</strong> Senegal, Argélia, Marrocos, Tunísia, Madagascar, Indochina e outras colônias africanas e asiáticas.</p>
+          <p><strong>Alemanha:</strong> tropas e territórios coloniais na África foram envolvidos antes de serem derrotados.</p>
+        </div>
+      </div>
+
+      <figure class="imagem-topico">
+        <img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/The_French_Army_on_the_Western_Front%2C_1914_Q53431.jpg?width=1000" alt="Tirailleurs senegaleses servindo com o exército francês em 1914" />
+        <figcaption><strong>Soldados coloniais no exército francês, 1914.</strong> A imagem ajuda a lembrar que a guerra envolveu pessoas fora da Europa.</figcaption>
+        <div class="olhe">Pergunta: por que soldados de colônias africanas ou asiáticas podiam acabar lutando em uma guerra decidida por governos europeus?</div>
+      </figure>
+    </section>
+
+    <section id="linha-tempo">
+      <h2>4. Linha do tempo essencial</h2>
+      <p>O conflito passou por fases: crise diplomática, guerra rápida frustrada, trincheiras, desgaste, crise em 1917 e derrota das Potências Centrais.</p>
+
+      <div class="timeline">
+        <div class="evento"><div class="ano">28 de junho de 1914</div><h3>Atentado de Sarajevo</h3><p>Francisco Ferdinando, herdeiro do trono austro-húngaro, foi assassinado por um nacionalista sérvio-bósnio.</p></div>
+        <div class="evento"><div class="ano">28 de julho de 1914</div><h3>Início da guerra</h3><p>A Áustria-Hungria declarou guerra à Sérvia. O sistema de alianças espalhou a crise.</p></div>
+        <div class="evento"><div class="ano">Setembro de 1914</div><h3>Batalha do Marne</h3><p>O avanço alemão sobre Paris foi barrado. A guerra rápida começou a virar guerra de posições.</p></div>
+        <div class="evento"><div class="ano">1915</div><h3>Guerra de trincheiras</h3><p>Os exércitos ficaram presos em longas linhas defensivas. Avançar poucos metros podia custar milhares de vidas.</p></div>
+        <div class="evento"><div class="ano">1916</div><h3>Verdun e Somme</h3><p>Batalhas gigantescas mostraram a lógica do desgaste: artilharia, lama, mortos, feridos e pouco avanço.</p></div>
+        <div class="evento"><div class="ano">1917</div><h3>Ano decisivo</h3><p>Os Estados Unidos entraram na guerra. A Rússia, em crise e revolução, caminhou para sair do conflito.</p></div>
+        <div class="evento"><div class="ano">Março de 1918</div><h3>Rússia sai derrotada</h3><p>O Tratado de Brest-Litovsk tirou a Rússia da guerra. A Alemanha pôde transferir tropas para a Frente Ocidental.</p></div>
+        <div class="evento"><div class="ano">11 de novembro de 1918</div><h3>Armistício</h3><p>A Alemanha assinou o armistício. Os combates terminaram, mas a paz definitiva viria com o Tratado de Versalhes, em 1919.</p></div>
+      </div>
+    </section>
+
+    <section id="mundial">
+      <h2>5. Por que foi uma guerra mundial?</h2>
+      <p>Foi mundial porque envolveu as principais potências da época, seus impérios coloniais, rotas marítimas, recursos econômicos e soldados de várias regiões do planeta.</p>
+
+      <div class="resumo-rapido">
+        <div class="card"><b>Europa</b><br>Foi o centro principal dos combates, especialmente nas frentes ocidental e oriental.</div>
+        <div class="card"><b>África e Ásia</b><br>Colônias forneceram soldados, trabalhadores, alimentos, matérias-primas e bases militares.</div>
+        <div class="card"><b>Oceanos</b><br>Bloqueios navais e submarinos atacaram rotas comerciais e navios de abastecimento.</div>
+        <div class="card"><b>América</b><br>Os EUA entraram em 1917, aumentando a força econômica e militar dos Aliados.</div>
+      </div>
+
+      <div class="alerta">Não significa que houve combates iguais em todos os continentes. Significa que impérios, colônias, oceanos e economias globais foram puxados para a guerra.</div>
+    </section>
+
+    <section id="armas">
+      <h2>6. Novas armas e tecnologias</h2>
+      <p>A Primeira Guerra foi tão violenta porque juntou <strong>armas modernas</strong> com ataques de massa. A defesa ficou muito forte e o ataque ficou muito caro em vidas humanas.</p>
+
+      <div class="armas-grid">
+        <div class="arma">
+          <img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Machine_Gun_Warfare_on_the_Western_Front_Q155.jpg?width=900" alt="Metralhadora na Primeira Guerra Mundial" />
+          <div><h3>Metralhadoras</h3><p>Disparavam rapidamente e tornavam ataques frontais muito mortais.</p></div>
+        </div>
+
+        <div class="arma">
+          <img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/New_Zealand_Field_Artillery%2C_World_War_1%2C_probably_Belgium_%2819739093403%29.jpg?width=900" alt="Artilharia na Primeira Guerra Mundial" />
+          <div><h3>Artilharia pesada</h3><p>Canhões de longo alcance destruíam trincheiras, cidades e linhas inimigas.</p></div>
+        </div>
+
+        <div class="arma">
+          <img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/WWI_Gas_Attack_Drawing.jpg?width=900" alt="Ataque com gás venenoso na Primeira Guerra Mundial" />
+          <div><h3>Gás venenoso</h3><p>Usado para causar pânico, queimaduras, sufocamento e morte.</p></div>
+        </div>
+
+        <div class="arma">
+          <img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/World_War_I-TANK.jpg?width=900" alt="Tanque britânico na Primeira Guerra Mundial" />
+          <div><h3>Tanques</h3><p>Introduzidos para atravessar trincheiras e arame farpado, ainda com limitações técnicas.</p></div>
+        </div>
+
+        <div class="arma">
+          <img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Aircraft_of_the_First_World_War_Q34003.jpg?width=900" alt="Avião na Primeira Guerra Mundial" />
+          <div><h3>Aviões</h3><p>Usados para reconhecimento, bombardeios e combates aéreos.</p></div>
+        </div>
+
+        <div class="arma">
+          <img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Submarine_U-12_circa_1915.jpg?width=900" alt="Submarino alemão na Primeira Guerra Mundial" />
+          <div><h3>Submarinos</h3><p>Ameaçavam navios mercantes e militares, atacando rotas de abastecimento.</p></div>
+        </div>
+      </div>
+
+      <div class="pergunta">Pergunta-chave: a tecnologia tornou a guerra mais rápida ou tornou a destruição maior?</div>
+    </section>
+
+    <section id="trincheiras">
+      <h2>7. Por que a guerra não acabou rápido?</h2>
+      <p>No início, muitos líderes achavam que venceriam em poucas semanas. Isso não aconteceu porque a <strong>defesa ficou mais forte que o ataque</strong>. Metralhadoras, artilharia, arame farpado e trincheiras impediam avanços rápidos.</p>
+
+      <div class="duas-colunas">
+        <figure class="imagem-topico">
+          <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/f/fa/Cheshire_Regiment_trench_Somme_1916.jpg" alt="Soldados britânicos em trincheira na Batalha do Somme" />
+          <figcaption><strong>Soldados em uma trincheira, Somme, 1916.</strong> A foto mostra abrigo, lama, espera e perigo constante.</figcaption>
+          <div class="olhe">O que parece mais fácil nessa situação: defender ou correr para atacar?</div>
+        </figure>
+
+        <figure class="imagem-topico">
+          <img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Aerial_view_Loos-Hulluch_trench_system_July_1917.jpg?width=1000" alt="Vista aérea de um sistema de trincheiras em 1917" />
+          <figcaption><strong>Vista aérea de trincheiras, 1917.</strong> As linhas defensivas formavam redes complexas, difíceis de atravessar.</figcaption>
+          <div class="olhe">Por que uma rede de trincheiras tornava a guerra lenta?</div>
+        </figure>
+      </div>
+
+      <div class="alerta">A guerra ficou estagnada: milhões de soldados ficaram meses ou anos em linhas de frente, enfrentando lama, ratos, doenças, fome, frio, bombardeios e medo.</div>
+    </section>
+
+    <section id="ano1917">
+      <h2>8. 1917: o ano que mudou a guerra</h2>
+      <p>Em 1917, duas coisas muito importantes aconteceram: <strong>os Estados Unidos entraram na guerra</strong> e <strong>a Rússia entrou em colapso interno</strong>.</p>
+
+      <div class="duas-colunas">
+        <div class="card">
+          <h3>Por que os EUA entraram?</h3>
+          <ul class="lista-curta">
+            <li>A Alemanha retomou a guerra submarina irrestrita, atacando navios em rotas do Atlântico.</li>
+            <li>Navios e interesses dos EUA foram ameaçados.</li>
+            <li>O Telegrama Zimmermann propôs uma aliança da Alemanha com o México contra os EUA.</li>
+            <li>Os EUA também tinham fortes ligações econômicas com os Aliados.</li>
+          </ul>
+        </div>
+
+        <figure class="imagem-topico">
+          <img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/J._M._Flagg%2C_I_Want_You_for_U.S._Army_poster_%281917%29.jpg?width=700" alt="Cartaz americano I Want You for U.S. Army de 1917" />
+          <figcaption><strong>Cartaz americano de 1917.</strong> A entrada dos EUA trouxe dinheiro, armas, soldados e capacidade industrial para os Aliados.</figcaption>
+          <div class="olhe">O cartaz aponta para o leitor. Que efeito isso causa?</div>
+        </figure>
+      </div>
+
+      <div class="duas-colunas">
+        <figure class="imagem-topico">
+          <img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/217_6_Signature_de_Brest-litovsk.jpg?width=900" alt="Assinatura relacionada ao Tratado de Brest-Litovsk" />
+          <figcaption><strong>Brest-Litovsk, 1918.</strong> A Rússia saiu da guerra após revoluções internas e aceitou uma paz dura com as Potências Centrais.</figcaption>
+          <div class="olhe">Cuidado: a Alemanha venceu a Rússia separadamente, mas perdeu a Primeira Guerra Mundial no conjunto.</div>
+        </figure>
+
+        <div class="card">
+          <h3>A Rússia perdeu para a Alemanha?</h3>
+          <p><strong>Sim, em uma paz separada.</strong> A Rússia sofreu derrotas, crise econômica, fome e revoluções em 1917. Depois que os bolcheviques chegaram ao poder, aceitaram sair da guerra.</p>
+          <p>Em março de 1918, o Tratado de Brest-Litovsk obrigou a Rússia a aceitar perdas territoriais e políticas. Isso permitiu que a Alemanha concentrasse mais forças na Frente Ocidental.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="fim">
+      <h2>9. Como a guerra acabou?</h2>
+      <p>A guerra acabou porque as Potências Centrais ficaram sem condições militares, econômicas e políticas de continuar. A Alemanha ainda tentou uma grande ofensiva em 1918, mas não conseguiu vencer.</p>
+
+      <div class="resumo-rapido">
+        <div class="mini-card"><b>1. Ofensiva alemã falhou</b><br>Em 1918, a Alemanha tentou romper as linhas aliadas antes que os EUA chegassem com força total.</div>
+        <div class="mini-card"><b>2. Aliados contra-atacaram</b><br>França, Reino Unido, EUA e outros aliados avançaram na chamada Ofensiva dos Cem Dias.</div>
+        <div class="mini-card"><b>3. Aliados da Alemanha ruíram</b><br>Bulgária, Império Otomano e Áustria-Hungria foram saindo da guerra.</div>
+        <div class="mini-card"><b>4. Revoltas internas</b><br>Na Alemanha e na Áustria-Hungria, fome, cansaço, greves e revoluções enfraqueceram os governos.</div>
+        <div class="mini-card"><b>5. Armistício</b><br>A Alemanha assinou o armistício em 11 de novembro de 1918. A luta parou.</div>
+        <div class="mini-card"><b>6. Tratado de Versalhes</b><br>Em 1919, a paz impôs punições duras à Alemanha e criou novas tensões.</div>
+      </div>
+
+      <div class="duas-colunas">
+        <figure class="imagem-topico">
+          <img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Armisticetrain.jpg?width=800" alt="Vagão do Armistício de Compiègne em 1918" />
+          <figcaption><strong>Vagão do Armistício, Compiègne, 1918.</strong> Representa o acordo que encerrou os combates entre Alemanha e Aliados.</figcaption>
+          <div class="olhe">A guerra terminou por armistício: primeiro pararam os combates; depois veio o tratado de paz.</div>
+        </figure>
+
+        <figure class="imagem-topico">
+          <img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/NYTimes-Page1-11-11-1918.jpg?width=900" alt="Primeira página do New York Times anunciando o fim da guerra em 11 de novembro de 1918" />
+          <figcaption><strong>Jornal de 11 de novembro de 1918.</strong> A imprensa anunciou o fim dos combates, mas as consequências da guerra continuaram por anos.</figcaption>
+          <div class="olhe">Pergunta: por que o fim dos combates não significou o fim dos problemas?</div>
+        </figure>
+      </div>
+    </section>
+
+    <section id="propaganda">
+      <h2>10. Propaganda: uma arma de guerra</h2>
+      <p>A propaganda era usada para convencer a população a apoiar o conflito. Cartazes, jornais e discursos chamavam jovens para o exército, pediam dinheiro, estimulavam patriotismo e apresentavam o inimigo como ameaça.</p>
+
+      <figure class="imagem-topico">
+        <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Kitchener-Britons.jpg" alt="Cartaz britânico de recrutamento com Lord Kitchener" />
+        <figcaption><strong>Cartaz britânico de recrutamento, 1914.</strong> Kitchener aponta para o leitor e transforma a mensagem em uma convocação pessoal: “você” deve participar.</figcaption>
+        <div class="olhe">Olhe o cartaz: por que o dedo apontado e a palavra “YOU” tornam a mensagem mais forte?</div>
+      </figure>
+
+      <div class="resumo-rapido">
+        <div class="card"><b>Convencer</b><br>Fazer a guerra parecer justa e necessária.</div>
+        <div class="card"><b>Mobilizar</b><br>Chamar soldados, trabalhadores, dinheiro e alimentos.</div>
+        <div class="card"><b>Emocionar</b><br>Usar medo, orgulho, culpa, honra e patriotismo.</div>
+      </div>
+
+      <div class="alerta">A propaganda não matava como uma metralhadora, mas ajudava a manter a guerra funcionando.</div>
+    </section>
+
+    <section id="fontes">
+      <h2>11. Oficina de fonte histórica</h2>
+      <p>Fonte histórica não é só texto escrito. Pode ser cartaz, mapa, fotografia, jornal, objeto, carta, diário ou pintura.</p>
+
+      <div class="fonte-box">
+        “Britons: Kitchener wants you. Join your country’s army!”
+        <br><br>
+        Tradução aproximada: “Britânicos: Kitchener quer você. Junte-se ao exército do seu país!”
+      </div>
+
+      <div class="questao">
+        <h3>Perguntas para analisar a fonte</h3>
+        <p><strong>1.</strong> Quem está sendo chamado pelo cartaz?</p>
+        <p><strong>2.</strong> A mensagem parece uma sugestão ou uma cobrança moral?</p>
+        <p><strong>3.</strong> Que sentimento o cartaz tenta provocar?</p>
+        <p><strong>4.</strong> O que o cartaz não mostra sobre a guerra?</p>
+      </div>
+    </section>
+
+    <section id="questoes">
+      <h2>12. Questões de múltipla escolha</h2>
+      <p>Responda antes de abrir o gabarito.</p>
+
+      <div class="questao">
+        <h3>1. A crise de 1914 se espalhou rapidamente porque</h3>
+        <ol class="alternativas">
+          <li>os acordos militares podiam arrastar aliados para uma guerra maior.</li>
+          <li>a Sérvia dominava militarmente toda a Europa.</li>
+          <li>todos os países europeus queriam abandonar suas colônias.</li>
+          <li>a guerra já tinha sido decidida pelo Tratado de Versalhes.</li>
+        </ol>
+        <details><summary>Ver resposta</summary><p><strong>Resposta: A.</strong> O sistema de alianças ampliou a crise.</p></details>
+      </div>
+
+      <div class="questao">
+        <h3>2. A Primeira Guerra foi mundial principalmente porque</h3>
+        <ol class="alternativas">
+          <li>todos os países do planeta lutaram com o mesmo número de soldados.</li>
+          <li>envolveu potências, impérios, colônias, oceanos e economias.</li>
+          <li>ocorreu apenas dentro da Alemanha.</li>
+          <li>não afetou civis nem trabalhadores.</li>
+        </ol>
+        <details><summary>Ver resposta</summary><p><strong>Resposta: B.</strong> A guerra mobilizou impérios e recursos globais.</p></details>
+      </div>
+
+      <div class="questao">
+        <h3>3. A guerra de trincheiras mostra que a Primeira Guerra foi</h3>
+        <ol class="alternativas">
+          <li>rápida, móvel e com poucas mortes.</li>
+          <li>limitada apenas aos mares.</li>
+          <li>marcada por posições defensivas, desgaste e avanço lento.</li>
+          <li>travada sem uso de tecnologia moderna.</li>
+        </ol>
+        <details><summary>Ver resposta</summary><p><strong>Resposta: C.</strong> As trincheiras simbolizam a estagnação e o desgaste.</p></details>
+      </div>
+
+      <div class="questao">
+        <h3>4. A propaganda era uma arma de guerra porque</h3>
+        <ol class="alternativas">
+          <li>substituía todos os combates no front.</li>
+          <li>mobilizava apoio, soldados, dinheiro e emoções da população.</li>
+          <li>servia apenas para contar notícias neutras.</li>
+          <li>impedia que qualquer país usasse jornais.</li>
+        </ol>
+        <details><summary>Ver resposta</summary><p><strong>Resposta: B.</strong> A propaganda ajudava a sustentar a guerra total.</p></details>
+      </div>
+
+      <div class="questao">
+        <h3>5. Em 1917, os EUA entraram na guerra principalmente porque</h3>
+        <ol class="alternativas">
+          <li>a Alemanha retomou a guerra submarina irrestrita e o Telegrama Zimmermann aumentou a tensão.</li>
+          <li>a Rússia obrigou os EUA a lutar contra a França.</li>
+          <li>o Império Otomano invadiu diretamente o território dos EUA.</li>
+          <li>a Itália passou para o lado das Potências Centrais.</li>
+        </ol>
+        <details><summary>Ver resposta</summary><p><strong>Resposta: A.</strong> A guerra submarina e o Telegrama Zimmermann foram fatores decisivos para a entrada dos EUA.</p></details>
+      </div>
+
+      <div class="questao">
+        <h3>6. A saída da Rússia da guerra ajudou temporariamente a Alemanha porque</h3>
+        <ol class="alternativas">
+          <li>permitiu transferir tropas alemãs da Frente Oriental para a Frente Ocidental.</li>
+          <li>fez os Estados Unidos abandonarem os Aliados.</li>
+          <li>acabou com todas as revoltas dentro da Alemanha.</li>
+          <li>deu à Alemanha o controle imediato do Reino Unido.</li>
+        </ol>
+        <details><summary>Ver resposta</summary><p><strong>Resposta: A.</strong> Com a Rússia fora, a Alemanha tentou concentrar forças contra França e Reino Unido.</p></details>
+      </div>
+
+      <div class="questao">
+        <h3>7. A combinação de armas modernas e ataques em massa causou</h3>
+        <ol class="alternativas">
+          <li>menos mortes, pois a tecnologia tornou a guerra menos destrutiva.</li>
+          <li>grande número de mortos e feridos, especialmente em ataques contra defesas fortes.</li>
+          <li>o fim imediato das trincheiras em 1914.</li>
+          <li>uma guerra sem participação de fábricas e governos.</li>
+        </ol>
+        <details><summary>Ver resposta</summary><p><strong>Resposta: B.</strong> Metralhadoras, artilharia e trincheiras tornaram os ataques muito letais.</p></details>
+      </div>
+
+      <div class="questao">
+        <h3>8. A guerra terminou em 1918 quando</h3>
+        <ol class="alternativas">
+          <li>a Alemanha assinou um armistício após derrotas militares, crise interna e colapso de seus aliados.</li>
+          <li>a Rússia conquistou Berlim e impôs o Tratado de Versalhes.</li>
+          <li>os EUA se renderam às Potências Centrais.</li>
+          <li>a França abandonou os Aliados e se uniu à Alemanha.</li>
+        </ol>
+        <details><summary>Ver resposta</summary><p><strong>Resposta: A.</strong> O armistício encerrou os combates em 11 de novembro de 1918.</p></details>
+      </div>
+    </section>
+
+    <section id="fechamento">
+      <h2>13. Fechamento: o que preciso lembrar?</h2>
+      <div class="resumo-rapido">
+        <div class="mini-card"><b>1.</b> O atentado foi o estopim, não a causa única.</div>
+        <div class="mini-card"><b>2.</b> Alianças transformaram uma crise regional em guerra entre potências.</div>
+        <div class="mini-card"><b>3.</b> Trincheiras e armas modernas impediram uma vitória rápida.</div>
+        <div class="mini-card"><b>4.</b> Colônias, oceanos e economias deram dimensão mundial ao conflito.</div>
+        <div class="mini-card"><b>5.</b> Em 1917, os EUA entraram e a Rússia entrou em colapso.</div>
+        <div class="mini-card"><b>6.</b> A Alemanha venceu a Rússia separadamente, mas perdeu a guerra geral em 1918.</div>
+      </div>
+    </section>
+  </main>
+
+  <a class="botao-topo" href="#topo">↑ Topo</a>
+  <footer class="rodape">Primeira Guerra Mundial: uma guerra que começou na Europa, mobilizou o mundo e transformou o século XX.</footer>
+</body>
+</html>
